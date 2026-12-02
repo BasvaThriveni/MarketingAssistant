@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and environment
+.env
+.env.*
+MarketingAssistantGeminiKey
+*.pem
+*.key
+
+# Local/editor artifacts
+.vscode/
+.DS_Store
+*.log

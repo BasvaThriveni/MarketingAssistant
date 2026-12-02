@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Marketing Intelligence Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header><div class="brand-mark">MI</div><div><strong>Marketing Intelligence</strong><span>AI SEO Assistant</span></div></header>
+  <main>
+    <section class="hero"><p class="eyebrow">TECHNICAL SEO AUDIT</p><h1>Understand. Improve. Grow.</h1><p>Analyze website structure and receive a clear, prioritized SEO action plan.</p>
+      <form id="audit-form"><input id="url" type="url" placeholder="https://example.com" required><button id="submit" type="submit">Analyze Website</button></form>
+      <div class="options"><label>Pages <input id="pages" type="number" value="20" min="1" max="50"></label><label>Depth <input id="depth" type="number" value="3" min="0" max="5"></label></div>
+    </section>
+    <div id="loading" class="loading hidden"><div class="spinner"></div><div><strong>Auditing website</strong><span id="progress-text">Crawling pages and evaluating SEO signals…</span></div></div>
+    <div id="error" class="error hidden"></div>
+    <section id="results" class="results hidden">
+      <div class="score-panel"><div><p class="eyebrow">OVERALL SEO SCORE</p><div class="score-line"><div id="score-ring" class="score-ring"><span id="score">0</span><small>/100</small></div><div><h2 id="score-label">Needs improvement</h2><p id="crawl-summary"></p></div></div></div><div id="ai-status" class="ai-status"></div></div>
+      <h2 class="section-title">SEO metrics</h2><div id="metric-grid" class="metric-grid"></div>
+      <section id="details"></section>
+      <section class="recommendations"><div class="section-heading"><div><p class="eyebrow">ACTION PLAN</p><h2>Prioritized recommendations</h2></div></div><div id="recommendation-list"></div></section>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
