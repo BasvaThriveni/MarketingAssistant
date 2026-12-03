@@ -190,7 +190,39 @@ def test_javascript_rendering_limitation_is_reported():
     assert title_result.findings[0]["static_html_limited"] is True
     assert heading_result.findings[0]["static_html_limited"] is True
 
+def test_title_meta_reports_all_pages_with_status_and_lengths():
+    pages = [
+        Page(
+            "https://example.com/good",
+            200,
+            "<title>Example Website Home Page Title</title>"
+            '<meta name="description" content="This is a valid description for the example website and its home page content.">',
+            {},
+        ),
+        Page(
+            "https://example.com/bad",
+            200,
+            "<title>Short</title>"
+            '<meta name="description" content="Too short">',
+            {},
+        ),
+    ]
 
+    result = SEOAnalyzer()._title_meta(pages)
+
+    assert len(result.findings) == 2
+
+    good, bad = result.findings
+
+    assert good["title_status"] == "pass"
+    assert good["meta_status"] == "pass"
+    assert good["title_present"] is True
+    assert good["meta_present"] is True
+
+    assert bad["title_status"] == "fail"
+    assert bad["meta_status"] == "fail"
+    assert bad["title_length"] == 5
+    assert bad["meta_length"] == 9
 def test_broken_link_duplicate_source_uses_one_destination_check_and_all_sources():
     page1 = Page("https://example.com/a", 200, "", {})
     page1.internal_links = ["https://example.com/missing"]

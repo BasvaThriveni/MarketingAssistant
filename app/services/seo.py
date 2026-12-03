@@ -87,18 +87,22 @@ class SEOAnalyzer:
             desc_ok = 70 <= len(description) <= 160
             if title_ok and desc_ok:
                 passed += 1
-            else:
-                findings.append({
-                    "page": page.url,
-                    "title": title,
-                    "title_length": len(title),
-                    "title_issue": self._text_issue(len(title), 30, 60, "Title"),
-                    "meta_description": description,
-                    "meta_length": len(description),
-                    "meta_issue": self._text_issue(len(description), 70, 160, "Meta description"),
-                    "static_html_limited": True,
-                    "limitation": "This is a static-HTML crawler limitation: JavaScript-generated values are not executed or measured. No dynamic content is assumed.",
-                })
+
+            findings.append({
+                "page": page.url,
+                "title": title,
+                "title_present": bool(title),
+                "title_length": len(title),
+                "title_status": "pass" if title_ok else "fail",
+                "title_issue": self._text_issue(len(title), 30, 60, "Title"),
+                "meta_description": description,
+                "meta_present": bool(description),
+                "meta_length": len(description),
+                "meta_status": "pass" if desc_ok else "fail",
+                "meta_issue": self._text_issue(len(description), 70, 160, "Meta description"),
+                "static_html_limited": True,
+                "limitation": "This is a static-HTML crawler limitation: JavaScript-generated values are not executed or measured. No dynamic content is assumed.",
+            })
         rate = passed / len(pages) if pages else 0.0
         score = round(rate, 4)
         return MetricResult(
