@@ -14,32 +14,43 @@ All three websites were tested using the application interface. These are actual
 
 | Website | Score | Pages crawled | Internal destinations |
 |---|---:|---:|---:|
-| Shopify | 58/100 | 3 | 311 |
+| Shopify | 53/100 | 10 | 951 |
 | Wikipedia | 71/100 | 1 | 1 |
 | Python.org | 40/100 | 1 | 63 |
 
 ### Shopify — Primary product website
 
-**Overall score: 58/100 — Needs improvement**
+**Overall score: 53/100 — Needs improvement**
 
 Crawl summary:
-- 3 unique pages crawled.
-- 311 unique internal destinations discovered.
-- 204 destinations checked.
-- 107 destinations not checked because the verification deadline expired.
+- 10 unique pages crawled.
+- Crawl depth limit: 2.
+- 951 unique internal destinations discovered.
+- 173 destinations checked.
+- 778 destinations not checked because the verification deadline expired.
 - 0 confirmed broken destinations.
-- 1 uncertain response (HTTP 401).
-- Verification coverage: 65.3%.
+- 0 uncertain, rate-limited, or access-restricted responses.
+- Verification coverage: 18.2%.
+- JavaScript execution was unavailable; the audit used static HTML.
 
 Metric results:
 
-1. **Title and Meta Description — Fail:** 0/3 pages met both configured length requirements. Titles were 63–66 characters. Meta descriptions included values that were too short or too long.
-2. **Broken Internal Links — Partial:** No confirmed broken destinations among checked destinations, but verification coverage was only 65.3%.
-3. **Heading Structure — Pass:** All 3 pages had one H1 and no detected heading-level skips.
-4. **Image Alt Text — Fail:** 35 of 79 informative image occurrences met the 10-character heuristic (44.3%). Another 44 occurrences needed review. 77 images were explicitly marked decorative or presentation-related.
+1. **Title and Meta Description — Partial:** 2/10 pages had both values within the configured length requirements. Several titles exceeded 60 characters or were shorter than 30 characters. Some meta descriptions were shorter than 70 or longer than 160 characters.
+2. **Broken Internal Links — Partial:** No confirmed broken destinations were found among the 173 checked destinations. However, 778 destinations were not checked before the deadline, resulting in only 18.2% verification coverage. Unchecked destinations are not assumed to be healthy.
+3. **Heading Structure — Pass:** All 10 crawled pages had one H1 and no detected heading-level skips.
+4. **Image Alt Text — Partial:** 174 of 318 assessed informative image occurrences met the 10-character descriptive-alt heuristic (54.7%). Another 144 occurrences needed manual review. 170 images were explicitly marked decorative or presentation-related. The 146 unique image assets were represented in the findings.
 5. **HTTPS Security — Pass:** No HTTP pages, insecure embedded resources, or HTTP navigation links were detected.
 
-The login destination returned HTTP 401 and was classified as uncertain rather than automatically declared broken.
+The broken-link result is limited by verification coverage. Zero confirmed broken links does not establish that all 951 destinations are working because only 173 were checked.
+
+The title and meta findings included examples such as:
+- Homepage title: 66 characters; too long.
+- `/sell` title: 63 characters; too long. Meta description: 170 characters; too long.
+- `/start` title: 64 characters; too long. Meta description: 62 characters; too short.
+- `/checkout` title: 66 characters; too long. Meta description: 248 characters; too long.
+- `/customer-accounts` title: 27 characters; too short. Meta description: 100 characters; within the recommended range.
+
+The Gemini action plan prioritized reviewing title and meta description lengths, followed by short image alt text. It did not calculate the SEO score or metric values.
 
 ### Wikipedia — Additional website test
 
@@ -99,8 +110,9 @@ Gemini generates recommendations from crawler findings. It does not calculate or
 
 - Different websites produce different SEO scores and findings.
 - A website can have zero confirmed broken links but still have incomplete verification coverage.
+- Shopify's larger crawl discovered 951 internal destinations, but the verification deadline limited link checks to 173.
 - Decorative images are distinguished from informative images.
-- HTTP 401 responses are treated as uncertain, not automatically broken.
+- Short alt text is flagged for manual review; it is not automatically considered incorrect.
 - Static HTML analysis cannot fully inspect JavaScript-generated content or browser-rendered visibility.
 
 ## Limitations
@@ -108,5 +120,6 @@ Gemini generates recommendations from crawler findings. It does not calculate or
 - The crawler analyzes retrieved static HTML and does not execute JavaScript.
 - External CSS and browser-managed visibility cannot always be determined.
 - The 10-character alt-text rule is a heuristic, not a semantic image-understanding test.
+- Broken-link verification has a time deadline, so some discovered destinations may remain unchecked.
 - Redirect verification is limited to five hops, with target validation.
 - Results represent the pages retrieved during each audit, not a complete audit of every page on each website.
