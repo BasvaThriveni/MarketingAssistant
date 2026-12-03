@@ -134,15 +134,40 @@ function renderMetric(metric) {
   const findings = metric.findings && metric.findings.length ? metric.findings : [];
   const representative = findings.slice(0, 5);
   const renderFinding = (finding) => `
-    <div class="finding">
-      ${Object.entries(finding).map(([key, value]) => `
-        <strong>${escapeHtml(key.replaceAll('_', ' '))}</strong>
-        ${escapeHtml(Array.isArray(value) || typeof value === 'object'
-          ? JSON.stringify(value, null, 2)
-          : value)}
-      `).join('')}
-    </div>`;
+  <div class="finding">
+    ${Object.entries(finding).map(([key, value]) => {
+      if (key === 'affected_images' && Array.isArray(value)) {
+        return `
+          <strong>Affected images</strong>
+          <p>Short alt text is flagged for manual review; it is not automatically incorrect.</p>
+          <div class="image-findings">
+            ${[...new Map(value.filter(image => image.image_url).map(image => [image.image_url, image])).values()].slice(0, 3).map((image, index) => `
+              <div class="image-finding">
+                <strong>Image ${index + 1}</strong>
+                <small>Alt text length: ${escapeHtml(image.alt_length ?? 'Unknown')}</small>
+                <a href="${escapeHtml(image.image_url)}"
+                   target="_blank"
+                   rel="noopener noreferrer">Open image ↗</a>
+              </div>
+            `).join('')}
+          </div>
+          ${value.length > 3
+            ? `<small>Showing 3 of ${value.length} affected images.</small>`
+            : ''}
+        `;
+      }
 
+      return `
+        <strong>${escapeHtml(key.replaceAll('_', ' '))}</strong>
+        ${escapeHtml(
+          Array.isArray(value) || typeof value === 'object'
+            ? JSON.stringify(value, null, 2)
+            : value
+        )}
+      `;
+    }).join('')}
+  </div>
+`;
   const initialFindings = findings.length
     ? representative.map(renderFinding).join('')
     : '<div class="finding">No affected findings detected.</div>';
