@@ -160,7 +160,7 @@ class GeminiRecommendations:
 
             if metric.name == "Broken Internal Links":
                 classifications = {finding.get("classification") for finding in metric.findings}
-                if classifications and classifications <= {"not_checked_deadline", "request_failed", "restricted_access", "rate_limited", "uncertain_client_error"}:
+                if classifications and not classifications.intersection({"missing", "server_error"}):
                     urls = [finding["destination_url"] for finding in metric.findings if finding.get("destination_url")][:5]
                     recs.append(Recommendation(
                         priority="Medium",

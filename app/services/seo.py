@@ -304,7 +304,7 @@ class SEOAnalyzer:
                             checked[destination] = status
                             checked_classifications[destination] = classification
                     except Exception:
-                        deadline_reached.update(dest for dest in destinations if dest not in checked)
+                            logger.exception("Unexpected error while verifying a destination")
                 futures = pending
 
         finally:
