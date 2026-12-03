@@ -14,43 +14,44 @@ All three websites were tested using the application interface. These are actual
 
 | Website | Score | Pages crawled | Internal destinations |
 |---|---:|---:|---:|
-| Shopify | 53/100 | 10 | 951 |
+| Shopify | 56/100 | 10 | 951 |
 | Wikipedia | 71/100 | 1 | 1 |
 | Python.org | 40/100 | 1 | 63 |
 
 ### Shopify — Primary product website
 
-**Overall score: 53/100 — Needs improvement**
+**Overall score: 56/100 — Needs improvement**
 
 Crawl summary:
 - 10 unique pages crawled.
 - Crawl depth limit: 2.
 - 951 unique internal destinations discovered.
-- 173 destinations checked.
-- 778 destinations not checked because the verification deadline expired.
+- 298 destinations checked.
+- 653 destinations not checked because the verification deadline expired.
 - 0 confirmed broken destinations.
 - 0 uncertain, rate-limited, or access-restricted responses.
-- Verification coverage: 18.2%.
+- Verification coverage: 31.3%.
 - JavaScript execution was unavailable; the audit used static HTML.
 
 Metric results:
 
-1. **Title and Meta Description — Partial:** 2/10 pages had both values within the configured length requirements. Several titles exceeded 60 characters or were shorter than 30 characters. Some meta descriptions were shorter than 70 or longer than 160 characters.
-2. **Broken Internal Links — Partial:** No confirmed broken destinations were found among the 173 checked destinations. However, 778 destinations were not checked before the deadline, resulting in only 18.2% verification coverage. Unchecked destinations are not assumed to be healthy.
+1. **Title and Meta Description — Partial:** 2/10 pages had both values within the configured length requirements. The report now includes title and meta-description presence, character lengths, and pass/fail status for all 10 crawled pages. Several titles exceeded 60 characters or were shorter than 30 characters. Some meta descriptions were shorter than 70 or longer than 160 characters.
+2. **Broken Internal Links — Partial:** No confirmed broken destinations were found among the 298 checked destinations. However, 653 destinations were not checked before the deadline, resulting in 31.3% verification coverage. Unchecked destinations are not assumed to be healthy.
 3. **Heading Structure — Pass:** All 10 crawled pages had one H1 and no detected heading-level skips.
 4. **Image Alt Text — Partial:** 174 of 318 assessed informative image occurrences met the 10-character descriptive-alt heuristic (54.7%). Another 144 occurrences needed manual review. 170 images were explicitly marked decorative or presentation-related. The 146 unique image assets were represented in the findings.
 5. **HTTPS Security — Pass:** No HTTP pages, insecure embedded resources, or HTTP navigation links were detected.
 
-The broken-link result is limited by verification coverage. Zero confirmed broken links does not establish that all 951 destinations are working because only 173 were checked.
+The broken-link result is limited by verification coverage. Zero confirmed broken links does not establish that all 951 destinations are working because only 298 were checked.
 
-The title and meta findings included examples such as:
-- Homepage title: 66 characters; too long.
-- `/sell` title: 63 characters; too long. Meta description: 170 characters; too long.
-- `/start` title: 64 characters; too long. Meta description: 62 characters; too short.
-- `/checkout` title: 66 characters; too long. Meta description: 248 characters; too long.
-- `/customer-accounts` title: 27 characters; too short. Meta description: 100 characters; within the recommended range.
+Examples from the title and meta-description findings:
+- Homepage: title 66 characters (too long); meta description 142 characters (within the recommended range).
+- `/sell`: title 63 characters (too long); meta description 170 characters (too long).
+- `/checkout`: title 66 characters (too long); meta description 248 characters (too long).
+- `/start`: title 64 characters (too long); meta description 62 characters (too short).
+- `/enterprise`: title 58 characters and meta description 130 characters (both within the recommended ranges).
+- `/customer-accounts`: title 27 characters (too short); meta description 100 characters (within the recommended range).
 
-The Gemini action plan prioritized reviewing title and meta description lengths, followed by short image alt text. It did not calculate the SEO score or metric values.
+The report provides findings for all 10 pages, rather than only pages with issues. The Gemini action plan prioritized reviewing title and meta-description lengths, followed by short image alt text. It did not calculate the SEO score or metric values.
 
 ### Wikipedia — Additional website test
 
@@ -110,7 +111,8 @@ Gemini generates recommendations from crawler findings. It does not calculate or
 
 - Different websites produce different SEO scores and findings.
 - A website can have zero confirmed broken links but still have incomplete verification coverage.
-- Shopify's larger crawl discovered 951 internal destinations, but the verification deadline limited link checks to 173.
+- Shopify's larger crawl discovered 951 internal destinations, but the verification deadline limited link checks to 298.
+- The title and meta-description report provides presence, length, and status information for every crawled page.
 - Decorative images are distinguished from informative images.
 - Short alt text is flagged for manual review; it is not automatically considered incorrect.
 - Static HTML analysis cannot fully inspect JavaScript-generated content or browser-rendered visibility.
