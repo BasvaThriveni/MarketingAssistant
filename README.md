@@ -2,6 +2,10 @@
 
 A FastAPI application that crawls a website, evaluates five SEO metrics, calculates a transparent overall SEO score, and generates prioritized recommendations using Gemini or deterministic fallback recommendations.
 
+## Live Application
+**Try the application:** https://marketingassistant.onrender.com
+The application is deployed on Render and is publicly accessible.
+
 ## Features
 
 - URL validation and same-origin website crawling with Server-Side Request Forgery (SSRF) protections.
