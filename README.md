@@ -5,7 +5,7 @@ A FastAPI application that crawls a website, evaluates five SEO metrics, calcula
 ## Live Application
 **Try the application:** https://marketingassistant.onrender.com
 The application is deployed on Render and is publicly accessible.
-
+**API Documentation (Swagger UI):** https://marketingassistant.onrender.com/docs
 ## Features
 
 - URL validation and same-origin website crawling with Server-Side Request Forgery (SSRF) protections.
